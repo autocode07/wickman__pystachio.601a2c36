@@ -1,0 +1,21 @@
+# Enables support for a docker container-based build,
+# see: http://docs.travis-ci.com/user/workers/container-based-infrastructure/
+sudo: false
+
+language: python
+dist: trusty
+
+python:
+  - "2.6"
+  - "2.7"
+  - "3.4"
+  - "3.5"
+  - "3.6"
+  - "pypy"
+  - "pypy3"
+
+install:
+  - pip install tox-travis
+script:
+  - tox
+  - tox -e isort-check
