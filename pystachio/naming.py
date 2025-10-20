@@ -64,7 +64,7 @@ class Ref(object):
   _VALID_START = re.compile(r'[a-zA-Z_]')
   _COMPONENT_SEPARATOR = '.'
 
-  class Component(object):
+  class Component():
     def __init__(self, value):
       self._value = value
 
@@ -93,14 +93,14 @@ class Ref(object):
     def __repr__(self):
       return '[%s]' % self._value
 
-  class Dereference(Component):
+  class Dereference():
     RE = re.compile('^[^\d\W]\w*$')
 
     def __repr__(self):
       return '.%s' % self._value
 
   class InvalidRefError(Exception): pass
-  class UnnamableError(Exception): pass
+  class UnnamableError(): pass
 
   @staticmethod
   def wrap(value):
