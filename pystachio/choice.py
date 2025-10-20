@@ -59,9 +59,6 @@ class ChoiceContainer(Object, Type):
   def __hash__(self):
     return hash(self.get())
 
-  def __unicode__(self):
-    return unicode(self.unwrap())
-
   def __str__(self):
     return str(self.unwrap())
 
@@ -137,10 +134,6 @@ class ChoiceContainer(Object, Type):
       raise self.CoercionError(self._value, self.__class__)
 
     return self._unwrap(_inter, _err)
-
-  @classmethod
-  def type_factory(cls):
-    return 'Choice'
 
   @classmethod
   def type_parameters(cls):
