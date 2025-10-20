@@ -23,7 +23,7 @@ class ListFactory(TypeFactory):
     return TypeMetaclass('%sList' % klazz.__name__, (ListContainer,), {'TYPE': klazz})
 
 
-class ListContainer(Object, Namable, Type):
+class ListContainer(Namable, Type):
   """
     The List container type.  This is the base class for all user-generated
     List types.  It won't function as-is, since it requires cls.TYPE to be
